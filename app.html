@@ -682,6 +682,12 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
   }
   async function init() {
     var cfg = window.ENOUGH_CONFIG || {};
+    if (/[?&]guest=1/.test(location.search)) {
+      var gw = $('#who'); gw.textContent = '게스트 (시연용, 저장되지 않아요)'; gw.style.display = '';
+      var gl = $('#logout'); gl.textContent = '로그인하기';
+      gl.addEventListener('click', function () { location.href = 'index.html'; });
+      render(); return;
+    }
     if (!window.supabase || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.indexOf('프로젝트주소') > -1) {
       location.replace('index.html'); return;
     }

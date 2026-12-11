@@ -66,6 +66,9 @@ input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid 
 .msg.err { background: var(--crit-soft); color: var(--crit); }
 .msg.ok { background: var(--accent-soft); color: var(--accent); }
 .submit { width: 100%; padding: 12px; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--ink-2); font-size: 13px; margin: 18px 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+a.submit { text-decoration: none; text-align: center; }
 .submit[disabled] { opacity: .6; cursor: wait; }
 .have { display: none; }
 .foot { margin-top: 48px; color: var(--ink-2); font-size: 13px; }
@@ -110,6 +113,9 @@ input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid 
           <div class="field"><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="new-password" minlength="6" placeholder="6자 이상" required><div class="hint" id="pw-hint">6자 이상으로 정해 주세요.</div></div>
           <button class="btn primary submit" id="go" type="submit">가입하기</button>
         </form>
+        <div class="or"><span>또는</span></div>
+        <a class="btn submit" id="guest" href="app.html?guest=1">게스트로 둘러보기</a>
+        <div class="hint" style="text-align:center;margin-top:8px">가입 없이 시연용 예시 데이터로 체험해요. 입력한 내용은 저장되지 않아요.</div>
       </div>
     </section>
   </div>
