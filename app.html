@@ -7,40 +7,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* 컴퓨터(넓은 화면)에서 직접 열면 첫 화면의 휴대폰 틀 안에서 보여 줘요. */
+if(window.self===window.top&&window.innerWidth>=900&&!/[?&]frame=1/.test(location.search))location.replace('index.html?open=app'+(/[?&]guest=1/.test(location.search)?'&guest=1':'')+location.hash);
+</script>
+<script>try{var t=localStorage.getItem('enough-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <style>
-/* Layout: 좌측 내비 + 본문. 흰 바탕, 먹색 버튼, 청록 포인트 하나. 영수증 점선·모노 글씨는 '예상 영수증'에만 쓴다. */
+/* Layout: 좌측 내비 + 본문. 연한 민트 바탕, 흰 카드, 딥그린 버튼, 민트 포인트. 영수증 점선·모노 글씨는 '예상 영수증'에만 쓴다. */
 :root {
-  --bg: #F5F6F8; --surface: #FFFFFF; --surface-2: #EEF0F3;
-  --ink: #111318; --ink-2: #5F6775; --line: #E4E7EC;
-  --btn: #111318; --btn-ink: #FFFFFF;
-  --accent: #0B9A73; --accent-ink: #FFFFFF; --accent-soft: #DDF5EC;
-  --good: #07785A; --good-soft: #DDF5EC;
+  --bg: #F3F9F6; --surface: #FFFFFF; --surface-2: #E8F4EE;
+  --ink: #24352F; --ink-2: #5A6E66; --line: #DCE9E3;
+  --btn: #0F7B66; --btn-ink: #FFFFFF;
+  --brand: #16A085;
+  --accent: #0E6E5B; --accent-ink: #FFFFFF; --accent-soft: #D5F1E6;
+  --good: #0B6E5B; --good-soft: #D5F1E6;
   --warn: #8F5200; --warn-soft: #FDF0D9;
   --crit: #C62828; --crit-soft: #FDE3E1;
   --sans: 'Inter', 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --num: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', 'Noto Sans KR', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0B0D10; --surface: #14171C; --surface-2: #1C2027;
-    --ink: #F2F4F7; --ink-2: #9AA3B2; --line: #262B33;
-    --btn: #F2F4F7; --btn-ink: #0B0D10;
-    --accent: #34D3A4; --accent-ink: #05241B; --accent-soft: #11322A;
-    --good: #5FE0B8; --good-soft: #11322A;
-    --warn: #F2B866; --warn-soft: #3A2A10;
-    --crit: #FF8F86; --crit-soft: #40191A;
-    color-scheme: dark;
-  }
+  color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0B0D10; --surface: #14171C; --surface-2: #1C2027;
-  --ink: #F2F4F7; --ink-2: #9AA3B2; --line: #262B33;
-  --btn: #F2F4F7; --btn-ink: #0B0D10;
-  --accent: #34D3A4; --accent-ink: #05241B; --accent-soft: #11322A;
-  --good: #5FE0B8; --good-soft: #11322A;
+  --bg: #0E1A16; --surface: #15251F; --surface-2: #1B2E27;
+  --ink: #E6F2ED; --ink-2: #9DB5AB; --line: #26403A;
+  --btn: #3DD6AE; --btn-ink: #06241B;
+  --brand: #3DD6AE;
+  --accent: #3DD6AE; --accent-ink: #06241B; --accent-soft: #143A2F;
+  --good: #5FE0B8; --good-soft: #143A2F;
   --warn: #F2B866; --warn-soft: #3A2A10;
   --crit: #FF8F86; --crit-soft: #40191A;
   color-scheme: dark;
@@ -88,6 +84,7 @@ a { color: var(--accent); }
 .pill.info { background: var(--surface-2); color: var(--ink); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 500; text-decoration: none; color: var(--ink); }
 .btn:hover { background: var(--surface-2); }
+.btn { white-space: nowrap; }
 .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
 .btn.primary:hover { opacity: .88; background: var(--btn); }
 .btn.sm { padding: 5px 10px; font-size: 13px; }
@@ -107,7 +104,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
 .k-val small { font: 500 13px var(--sans); color: var(--ink-2); margin-left: 2px; letter-spacing: 0; }
 .k-note { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
 .bar { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 10px; }
-.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.bar > i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .3s; }
 .bar.over > i { background: var(--crit); }
 .bar.good > i { background: var(--good); }
 
@@ -122,7 +119,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
 .rows { list-style: none; margin: 0; padding: 0; }
 .grp { padding: 8px 18px; font-size: 12px; font-weight: 700; color: var(--ink-2); background: var(--surface-2); letter-spacing: 0.02em; }
 .row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); }
-.row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); margin: 0; }
 .nm { cursor: pointer; display: grid; gap: 3px; min-width: 0; }
 .nm b { font-weight: 500; }
 .unit { color: var(--ink-2); font-weight: 400; font-size: 13px; }
@@ -235,7 +232,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     <div class="mbrand"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9h11M6.5 15h11"/></svg></span>이너프</div>
     <header class="head">
       <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="pill info mono" id="today"></span><span class="sub" id="who" style="display:none"></span><button class="btn sm" id="logout" type="button">로그아웃</button></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill info mono" id="today"></span><span class="sub" id="who" style="display:none"></span><button class="btn sm" id="theme" type="button" aria-pressed="false">어두운 모드</button><button class="btn sm" id="logout" type="button">로그아웃</button></div>
     </header>
     <div id="view"></div>
   </main>
@@ -704,6 +701,15 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     render();
   }
   init();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('theme');if(!b)return;
+  function cur(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'}
+  function paint(){var d=cur()==='dark';b.textContent=d?'밝은 모드':'어두운 모드';b.setAttribute('aria-pressed',d)}
+  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('enough-theme',n)}catch(e){}paint()});
+  paint();
 })();
 </script>
 </body>
