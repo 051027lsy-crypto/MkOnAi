@@ -187,6 +187,25 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 30; max-width: calc(100% - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+
+/* premium */
+.pill.prem { background: var(--btn); color: var(--btn-ink); font-weight: 600; }
+.lock { border-style: dashed; }
+.cmp { word-break: keep-all; overflow: hidden; border-radius: 0 0 16px 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.1fr); font-size: 13px; }
+.cmp > div { padding: 12px 14px; border-top: 1px solid var(--line); }
+.cmp .h { font-size: 12px; font-weight: 700; color: var(--ink-2); border-top: 0; }
+.cmp .lab { font-weight: 600; }
+.cmp .p { background: var(--accent-soft); }
+.cmp .h.p { color: var(--accent); }
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(14, 26, 22, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.m-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; width: 100%; max-width: 400px; max-height: calc(100vh - 32px); overflow: auto; padding: 22px; display: grid; gap: 14px; }
+.m-card h2 { font-size: 20px; letter-spacing: -0.02em; }
+.m-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.m-card li { display: flex; gap: 10px; align-items: flex-start; }
+.m-card li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 99px; background: var(--brand); margin-top: 8px; }
+.m-btns { display: grid; gap: 8px; }
+
 @media (max-width: 1060px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .rcol { position: static; }
@@ -203,7 +222,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   }
   .side .brand, .side-foot { display: none; }
-  .nav { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 2px; }
+  .nav { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; gap: 2px; }
   .nav a { flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 2px; text-align: center; }
   .main { padding-block: 20px 100px; }
   .mbrand { display: flex; }
@@ -231,6 +250,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
       <a href="#purchases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>구매내역</a>
       <a href="#report"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>리포트</a>
       <a href="#setup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>설정</a>
+      <a href="#subscribe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>구독</a>
     </nav>
     <div class="side-foot">예시 데이터 위에 내가 저장한 구매내역이 더해져요. 저장한 내역은 계정에 남아요.</div>
   </aside>
@@ -241,10 +261,24 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
 <path d="M240 262 l28 28 l54 -60" fill="none" stroke="#E8F4EE" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg></span>이너프</div>
     <header class="head">
       <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill info mono" id="today"></span><span class="sub" id="who" style="display:none"></span><button class="btn sm" id="theme" type="button" aria-pressed="false">어두운 모드</button><button class="btn sm" id="logout" type="button">로그아웃</button></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill prem" id="prem" style="display:none">프리미엄</span><span class="pill info mono" id="today"></span><span class="sub" id="who" style="display:none"></span><button class="btn sm" id="theme" type="button" aria-pressed="false">어두운 모드</button><button class="btn sm" id="logout" type="button">로그아웃</button></div>
     </header>
     <div id="view"></div>
   </main>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-ttl">
+  <div class="m-card">
+    <span class="pill prem" style="justify-self:start">프리미엄</span>
+    <h2 id="m-ttl">프리미엄으로 더 편하게</h2>
+    <div class="big">4,900<small>원 / 월</small></div>
+    <ul>
+      <li>영수증 사진을 올리면 품목을 자동으로 채워 줘요</li>
+      <li>내 소비 속도에 맞춰 추천이 달라져요</li>
+      <li>리포트에 월간 상세 분석이 더해져요</li>
+    </ul>
+    <p class="note">시연용 화면이라 실제 결제는 되지 않아요.</p>
+    <div class="m-btns"><button class="btn primary" id="m-ok" type="button" data-act="subok">구독하기</button><button class="btn" id="m-no" type="button" data-act="subclose">나중에</button></div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -303,8 +337,27 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     draft: [],
     form: { date: '2026-11-12', id: 'egg', qty: 1, price: ITEM.egg.price },
     photo: null,
-    survey: { help: null, pay: null }
+    sub: false
   };
+  try { S.sub = localStorage.getItem('enough-sub') === '1'; } catch (e) {}
+  function saveSub() { try { localStorage.setItem('enough-sub', S.sub ? '1' : '0'); } catch (e) {} }
+
+  /* ---------- 프리미엄: 내 소비 속도 ---------- */
+  var PACE = {};
+  function computePace() {
+    var days = {};
+    S.purchases.forEach(function (p) { (days[p.id] = days[p.id] || {})[p.day] = 1; });
+    PACE = {};
+    ORDER.forEach(function (id) {
+      var ds = Object.keys(days[id] || {}).map(Number).sort(function (a, b) { return a - b; });
+      if (ds.length < 2) return;
+      var gaps = []; for (var i = 1; i < ds.length; i++) gaps.push(ds[i] - ds[i - 1]);
+      var avg = gaps.reduce(function (a, g) { return a + g; }, 0) / gaps.length;
+      var w = Math.min(1, gaps.length / 3), base = ITEM[id].base;
+      PACE[id] = Math.max(1, Math.round(base * (1 - w) + avg * w));
+    });
+  }
+  function baseOf(id) { return S.sub && PACE[id] ? PACE[id] : ITEM[id].base; }
 
   /* ---------- 추천 로직 ---------- */
   function stockMap(purchases, s, before) {
@@ -313,7 +366,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
       .sort(function (a, b) { return a.day - b.day; })
       .forEach(function (p) {
         var it = ITEM[p.id];
-        var supply = Math.max(1, Math.round(it.base * p.qty * 2 / s.meals));
+        var supply = Math.max(1, Math.round(baseOf(p.id) * p.qty * 2 / s.meals));
         var r = m[p.id] || (m[p.id] = { end: null, dups: [], price: 0 });
         var remaining = r.end == null ? 0 : Math.max(0, r.end - p.day);
         if (remaining > supply * 0.5) r.dups.push({ day: p.day, price: p.price, remaining: remaining });
@@ -347,6 +400,10 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     var spent = sum(ps, function (p) { return p.price; });
     var dom = TODAY - MONTH0 + 1;
     return { ps: ps, spent: spent, dom: dom, pace: S.settings.budget * dom / 30 };
+  }
+
+  function lockPanel(title, desc, label) {
+    return '<section class="panel lock"><div class="panel-h"><h2>' + title + '</h2><span class="pill prem">프리미엄</span></div><div class="panel-b"><p class="note" style="margin-bottom:12px">' + desc + '</p><button class="btn sm" type="button" data-act="subopen">' + label + '</button></div></section>';
   }
 
   /* ---------- 화면: 다음 장보기 ---------- */
@@ -390,6 +447,18 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
       return '<div class="ln"><span>' + x.o.it.name + ' ' + x.o.it.unit + '</span><span>' + won(x.o.price) + '</span></div>';
     }).join('') || '<div class="ln"><span>담은 품목이 없어요</span><span>0</span></div>';
 
+    var chg = ORDER.filter(function (id) { return PACE[id] && PACE[id] !== ITEM[id].base; }).sort(function (a, b) {
+      return Math.abs(PACE[b] - ITEM[b].base) - Math.abs(PACE[a] - ITEM[a].base);
+    }).slice(0, 4);
+    var paceHtml = S.sub
+      ? '<section class="panel"><div class="panel-h"><h2>내 소비 속도 반영</h2><span class="pill prem">프리미엄</span></div><div class="panel-b">' +
+        (chg.length ? chg.map(function (id) {
+          var slow = PACE[id] > ITEM[id].base;
+          return '<div class="dup"><span>' + ITEM[id].name + ' <span class="unit">' + ITEM[id].unit + '</span></span><span class="mono">' + ITEM[id].base + '일 → ' + PACE[id] + '일</span><small>' + (slow ? '기본보다 천천히 먹어서 오래 가요' : '기본보다 빨리 먹어서 일찍 떨어져요') + '</small></div>';
+        }).join('') : '<p class="note">구매내역이 더 쌓이면 내 속도를 알려 드려요.</p>') +
+        '<p class="note" style="margin-top:8px">내 구매 간격을 보고 품목별 소진 예상을 조정했어요.</p></div></section>'
+      : lockPanel('내 소비 속도 반영', '내가 실제로 사는 간격을 보고 추천을 조정해요.', '구독하고 맞춤 추천 받기');
+
     var html =
       '<section class="strip" aria-label="요약">' +
         '<div><div class="k-label">이번 달 식비</div><div class="k-val">' + won(ms.spent) + '<small>원</small></div>' +
@@ -416,9 +485,10 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
             '<div class="r-cap">1회 상한 ' + won(cap) + '원 · ' + (diff >= 0 ? won(diff) + '원 여유' : won(-diff) + '원 초과') + '</div></div>' +
           '<p class="rnote">장 본 뒤 실제 영수증을 입력하면 이 예상과 비교해서 리포트에 보여줘요.</p>' +
           '<a class="btn primary" href="#purchases">장 본 내역 입력하기</a>' +
+          paceHtml +
         '</aside>' +
       '</div>';
-    return { title: '다음 장보기', sub: mdw(R.tripDay) + '에 장 볼 때 이 목록만 보면 돼요', html: html };
+    return { title: '다음 장보기', sub: mdw(R.tripDay) + '에 장 볼 때 이 목록만 보면 돼요' + (S.sub ? ' · 내 소비 속도 반영 중' : ''), html: html };
   }
 
   /* ---------- 화면: 구매내역 ---------- */
@@ -449,11 +519,13 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     var html =
       '<div class="cols">' +
         '<div class="stack">' +
-          '<section class="panel"><div class="panel-h"><h2>영수증으로 입력</h2><span class="sub">식단은 적지 않아도 돼요</span></div>' +
-            '<div class="panel-b"><div class="drop file"><input class="sr" type="file" id="photo" accept="image/*">' +
-              '<label class="btn" for="photo">영수증 사진 고르기</label>' +
-              (S.photo ? '<img src="' + S.photo + '" alt="고른 영수증 사진">' : '') +
-              '<span class="note" style="flex:1 1 200px">이 화면에서는 사진을 읽지 않고, 인식 결과 예시로 품목 3개를 채워요.</span></div></div></section>' +
+          (S.sub
+            ? '<section class="panel"><div class="panel-h"><h2>영수증으로 입력</h2><span class="pill prem">프리미엄</span></div>' +
+              '<div class="panel-b"><div class="drop file"><input class="sr" type="file" id="photo" accept="image/*">' +
+                '<label class="btn" for="photo">영수증 사진 고르기</label>' +
+                (S.photo ? '<img src="' + S.photo + '" alt="고른 영수증 사진">' : '') +
+                '<span class="note" style="flex:1 1 200px">이 화면에서는 사진을 읽지 않고, 인식 결과 예시로 품목 3개를 채워요.</span></div></div></section>'
+            : lockPanel('영수증으로 입력', '사진을 올리면 품목과 금액을 자동으로 채워 줘요. 지금은 아래 직접 입력으로 담을 수 있어요.', '구독하고 사진으로 입력')) +
           '<section class="panel"><div class="panel-h"><h2>직접 입력</h2></div>' +
             '<div class="form">' +
               '<label class="fl wide" for="f-date">구매일<input class="in" type="date" id="f-date" value="' + f.date + '" max="2026-11-12"></label>' +
@@ -541,17 +613,31 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
       return '<div class="dup"><span>' + ITEM[x.id].name + ' <span class="unit">' + ITEM[x.id].unit + '</span></span><span class="mono">' + won(x.d.price) + '</span><small>' + md(x.d.day) + ' · 이미 ' + x.d.remaining + '일치가 남아 있었어요</small></div>';
     }).join('') : '<p class="note" style="padding-top:8px">감지된 중복 구매가 없어요.</p>';
 
-    // 재방문(최근 4주 중 입력한 주)
-    var weeks = [3, 2, 1, 0].map(function (k) {
-      var end = TODAY - 7 * k, start = end - 6;
-      return { a: start, b: end, on: S.purchases.some(function (p) { return p.day >= start && p.day <= end; }) };
+    // 월간 상세 분석(프리미엄)
+    var wk = [[1, 7], [8, 14], [15, 21], [22, 28], [29, 30]].filter(function (r) { return r[0] <= ms.dom; }).map(function (r) {
+      var hi = Math.min(r[1], ms.dom);
+      return { lab: r[0] + '~' + hi + '일', v: sum(ms.ps.filter(function (p) { var d = p.day - MONTH0 + 1; return d >= r[0] && d <= r[1]; }), function (p) { return p.price; }) };
     });
-    var wOn = weeks.filter(function (w) { return w.on; }).length;
-    var wPct = Math.round(wOn / 4 * 100);
-
-    function opt(key, v, label) {
-      return '<button class="opt" data-act="sv" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.survey[key] === v) + '">' + label + '</button>';
-    }
+    var wmax = Math.max.apply(null, wk.map(function (w) { return w.v; }).concat([1]));
+    var byItem = {};
+    ms.ps.forEach(function (p) { var o = byItem[p.id] || (byItem[p.id] = { id: p.id, v: 0, n: 0 }); o.v += p.price; o.n += 1; });
+    var top = Object.keys(byItem).map(function (k) { return byItem[k]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
+    var proj = ms.spent / ms.dom * 30, pd = proj - s.budget;
+    var detail = S.sub
+      ? '<section class="panel" style="margin-top:16px"><div class="panel-h"><h2>월간 상세 분석</h2><span class="pill prem">프리미엄</span></div>' +
+        '<div class="g3">' +
+          '<div><div class="k-label">주차별 지출</div><div style="margin-top:8px">' + wk.map(function (w) {
+            return '<div class="cat"><span>' + w.lab + '</span><div class="bar"><i style="width:' + (w.v / wmax * 100).toFixed(1) + '%"></i></div><span class="mono">' + won(w.v) + '</span></div>';
+          }).join('') + '</div></div>' +
+          '<div><div class="k-label">가장 많이 쓴 품목 TOP 3</div><div style="margin-top:6px">' + top.map(function (t, i) {
+            return '<div class="dup"><span>' + (i + 1) + '. ' + ITEM[t.id].name + ' <span class="unit">' + ITEM[t.id].unit + '</span></span><span class="mono">' + won(t.v) + '</span><small>이번 달 ' + t.n + '번 샀어요</small></div>';
+          }).join('') + '</div></div>' +
+          '<div><div class="k-label">이 속도로 가면 월말에</div>' +
+            '<div class="big" style="margin-top:6px">' + won(proj) + '<small>원</small></div>' +
+            '<p class="note" style="margin-top:6px">' + (pd <= 0 ? '월 예산보다 ' + won(-pd) + '원 덜 쓸 것 같아요' : '월 예산보다 ' + won(pd) + '원 더 쓸 것 같아요') + '</p>' +
+            '<p class="note" style="margin-top:6px">중복 구매로 새는 돈은 ' + won(dupTotal) + '원이에요</p></div>' +
+        '</div></section>'
+      : lockPanel('월간 상세 분석', '주차별 지출, 가장 많이 쓴 품목, 월말 예상 지출을 한 번에 보여 줘요.', '구독하고 상세 분석 보기');
 
     var html =
       '<div class="g2">' +
@@ -571,19 +657,7 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
           '<p class="note" style="margin-top:4px">재고가 절반 넘게 남았을 때 또 산 금액이에요</p>' +
           '<div style="margin-top:8px">' + dupHtml + '</div></div></section>' +
       '</div>' +
-      '<section class="panel" style="margin-top:16px"><div class="panel-h"><h2>가설 검증 3가지</h2><span class="sub">베타 사용자가 남기는 신호예요</span></div>' +
-        '<div class="g3">' +
-          '<div><div class="k-label">1. 최소 입력으로 꾸준히 쓰나</div>' +
-            '<div class="big" style="margin-top:6px">' + wPct + '<small>% 재방문 (목표 70%)</small></div>' +
-            '<div class="weeks">' + weeks.map(function (w) { return '<div class="' + (w.on ? 'on' : '') + '">' + md(w.a) + '~<br>' + (w.on ? '입력함' : '없음') + '</div>'; }).join('') + '</div>' +
-            '<p class="note" style="margin-top:8px">최근 4주 중 ' + wOn + '주에 구매내역을 입력했어요</p></div>' +
-          '<div><div class="k-label">2. 추천이 구매를 바꾸나</div>' +
-            '<p style="margin-top:6px;font-weight:500">이번 추천이 도움이 됐나요?</p>' +
-            '<div class="opts">' + opt('help', 'yes', '식비가 줄어든 것 같아요') + opt('help', 'so', '잘 모르겠어요') + opt('help', 'no', '달라진 게 없어요') + '</div></div>' +
-          '<div><div class="k-label">3. 돈을 낼 의향이 있나</div>' +
-            '<p style="margin-top:6px;font-weight:500">월 4,900원이면 계속 쓰실래요?</p>' +
-            '<div class="opts">' + opt('pay', 'yes', '쓸래요') + opt('pay', 'maybe', '고민돼요') + opt('pay', 'no', '무료일 때만 쓸래요') + '</div></div>' +
-        '</div></section>';
+      detail;
     return { title: '리포트', sub: '이번 달 지출, 추천 이행, 중복 구매를 한 번에 봐요', html: html };
   }
 
@@ -614,15 +688,47 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
     return { title: '설정', sub: '월 식비 예산, 하루 식사 횟수, 장보기 주기를 정해요', html: html };
   }
 
+  /* ---------- 화면: 구독 ---------- */
+  function viewSubscribe() {
+    var rows = [
+      ['구매내역 입력', '직접 입력', '영수증 사진 자동 인식'],
+      ['장보기 추천', '기본 소진 속도', '내 소비 속도 반영'],
+      ['리포트', '지출·추천 이행·중복 구매', '월간 상세 분석 추가'],
+      ['표시', '—', '프리미엄 배지']
+    ];
+    var cmp = '<div class="cmp"><div class="h">기능</div><div class="h">무료</div><div class="h p">프리미엄</div>' +
+      rows.map(function (r) { return '<div class="lab">' + r[0] + '</div><div>' + r[1] + '</div><div class="p">' + r[2] + '</div>'; }).join('') + '</div>';
+    var status = S.sub
+      ? '<section class="panel"><div class="panel-h"><h2>구독 중이에요</h2><span class="pill prem">프리미엄</span></div><div class="panel-b"><p class="note" style="margin-bottom:12px">달라진 화면을 바로 확인해 보세요.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#recommend">다음 장보기</a><a class="btn sm" href="#purchases">구매내역</a><a class="btn sm" href="#report">리포트</a></div></div></section>'
+      : '';
+    var html =
+      '<div class="cols">' +
+        '<div class="stack">' + status +
+          '<section class="panel"><div class="panel-h"><h2>구독하면 달라지는 점</h2><span class="sub">무료는 그대로 쓸 수 있어요</span></div>' + cmp + '</section>' +
+        '</div>' +
+        '<aside class="rcol"><div class="receipt"><div class="r-top"><b>프리미엄 구독</b><span>월 결제</span></div>' +
+          '<div class="ln"><span>영수증 사진 자동 인식</span><span>포함</span></div>' +
+          '<div class="ln"><span>내 소비 속도 반영</span><span>포함</span></div>' +
+          '<div class="ln"><span>월간 상세 분석</span><span>포함</span></div>' +
+          '<div class="ln"><span>프리미엄 배지</span><span>포함</span></div>' +
+          '<div class="r-sum"><span>월 요금</span><span>4,900</span></div></div>' +
+          (S.sub ? '<button class="btn" type="button" data-act="subcancel">구독 해지</button>' : '<button class="btn primary" type="button" data-act="subopen">프리미엄 구독하기</button>') +
+          '<p class="rnote">시연용 화면이라 실제 결제는 되지 않아요.</p></aside>' +
+      '</div>';
+    return { title: '구독', sub: S.sub ? '프리미엄을 쓰고 있어요' : '프리미엄으로 달라지는 점을 확인해요', html: html };
+  }
+
   /* ---------- 라우터 ---------- */
-  var VIEWS = { recommend: viewRecommend, purchases: viewPurchases, report: viewReport, setup: viewSetup };
+  var VIEWS = { recommend: viewRecommend, purchases: viewPurchases, report: viewReport, setup: viewSetup, subscribe: viewSubscribe };
   function route() { var h = (location.hash || '#recommend').slice(1); return VIEWS[h] ? h : 'recommend'; }
   function render(focusSel) {
     var v = route();
     document.querySelectorAll('.nav a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    computePace();
     var out = VIEWS[v]();
+    $('#prem').style.display = S.sub ? '' : 'none';
     $('#view').innerHTML = out.html;
     $('#ttl').textContent = out.title;
     $('#sub').textContent = out.sub;
@@ -636,11 +742,27 @@ label.fl { display: grid; gap: 6px; font-size: 12px; color: var(--ink-2); font-w
   }
 
   /* ---------- 이벤트 ---------- */
+  var lastFocus = null;
+  function openModal() { lastFocus = document.activeElement; $('#modal').hidden = false; $('#m-ok').focus(); }
+  function closeModal() { $('#modal').hidden = true; if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } }
+  document.addEventListener('keydown', function (e) {
+    var m = $('#modal'); if (m.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var a = $('#m-ok'), z = $('#m-no');
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
   document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'modal') { closeModal(); return; }
     var b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
     var act = b.getAttribute('data-act');
     if (act === 'seg') { S.settings[b.getAttribute('data-key')] = Number(b.getAttribute('data-v')); render('[data-key="' + b.getAttribute('data-key') + '"][data-v="' + b.getAttribute('data-v') + '"]'); }
-    else if (act === 'sv') { S.survey[b.getAttribute('data-k')] = b.getAttribute('data-v'); render('[data-k="' + b.getAttribute('data-k') + '"][data-v="' + b.getAttribute('data-v') + '"]'); toast('답변을 기록했어요'); }
+    else if (act === 'subopen') { openModal(); }
+    else if (act === 'subclose') { closeModal(); }
+    else if (act === 'subok') { S.sub = true; saveSub(); closeModal(); render(); toast('프리미엄을 시작했어요'); }
+    else if (act === 'subcancel') { S.sub = false; saveSub(); render(); toast('구독을 해지했어요'); }
     else if (act === 'add') {
       S.draft.push({ id: S.form.id, qty: S.form.qty, price: Math.max(0, Number(S.form.price) || 0) });
       render('[data-act="add"]'); toast(ITEM[S.form.id].name + '을(를) 담았어요');
